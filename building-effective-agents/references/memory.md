@@ -20,13 +20,13 @@ So: a coding agent that can grep the repo and read its own progress file usually
 | Episodic | What happened in past sessions | Session logs plus search; summaries if logs are too long |
 | Procedural | How to do recurring tasks | Loadable skills or instructions, versioned like code |
 
-Procedural memory is the one teams most often get wrong by storing it as retrievable "memories" instead of as skills or prompts under version control. If the agent learned a procedure, write it down where a human can review and diff it.
+This skill's recommendation, not a measured finding: keep procedural memory as skills or prompts under version control rather than as retrievable "memories". The reason is review, since a procedure stored as a memory entry changes agent behaviour with no diff a human can read. If the agent learned a procedure, write it down where a human can review and diff it.
 
 ## Design rules
 
 **Write deliberately, read narrowly.** *Harness the Memory* sums up its findings as trading read breadth for write depth: spend effort deciding what to store and how to organize it, and retrieve few entries. More retrieved context shifted the model's attention away from action-relevant context in their probe.
 
-**Give memory a structure the task needs.** StructMemEval (Shutova et al., arXiv 2602.11243 v2, Oct 2026) built tasks that humans solve by organizing knowledge (ledgers, to-do lists, trees). Retrieval-only agents failed them even with top-20 retrieval; memory agents did much better, and telling the model *which* structure to keep mattered more than which memory framework it ran on. Failure modes were not organizing memory at all and hallucinated memories after hundreds of updates. If the domain has a natural shape (an account ledger, a task list), make that shape the schema.
+**Give memory a structure the task needs.** StructMemEval (Shutova et al., arXiv 2602.11243 v4, Oct 2026) built tasks that humans solve by organizing knowledge (ledgers, to-do lists, trees). Retrieval-only agents failed them even with top-20 retrieval; memory agents did much better, and telling the model *which* structure to keep mattered more than which memory framework it ran on. Failure modes were not organizing memory at all and hallucinated memories after hundreds of updates. If the domain has a natural shape (an account ledger, a task list), make that shape the schema.
 
 **Invalidate stale facts explicitly.** This is the failure most memory systems ship with.
 

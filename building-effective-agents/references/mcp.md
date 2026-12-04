@@ -6,9 +6,9 @@ The Model Context Protocol (MCP) is a standard way for an agent host to discover
 
 Build an MCP server when more than one host or team will use the tools, or when you want the tools to live in a separate process with their own credentials. A tool used by one agent in one codebase is often simpler as a plain function in the harness. MCP adds a process boundary, a transport, auth, and versioning; take those on for reuse or isolation, not by default.
 
-## Spec 2026-07-28 (current as of 2026-11-02)
+## Spec 2026-07-28 (current as of 2026-12-04)
 
-The 2026-07-28 revision is still the latest; the draft changelog was empty when checked. It changed enough that servers written against 2025 revisions need review.
+The 2026-07-28 revision is still the latest released revision. The [draft changelog](https://modelcontextprotocol.io/specification/draft/changelog) lists two minor changes for the next one: the optional `_meta` field is restored on five request and result types that lost it in 2026-07-28, and the OAuth Client ID Metadata Document reference moves to draft-03. The 2026-07-28 revision itself changed enough that servers written against 2025 revisions need review.
 
 - **Stateless protocol.** Protocol sessions, the `Mcp-Session-Id` header, and the `initialize` handshake are gone. Each request carries the protocol version and client capabilities in `_meta`; servers implement `server/discover`. Keep cross-call state in server-minted handles passed as ordinary tool arguments.
 - **Handles are not credentials.** The security guidance replaces "session hijacking" with state handle hijacking: servers must not treat holding a handle as authentication, and should use random handles bound to the user.

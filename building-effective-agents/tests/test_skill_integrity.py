@@ -55,6 +55,24 @@ def test_every_arxiv_id_cited_is_in_sources():
     assert not missing, f"cited but not in sources.md: {missing}"
 
 
+def test_versioned_arxiv_citation_matches_the_version_in_sources():
+    # The 2026-12-04 audit found memory.md citing StructMemEval as v2 while sources.md read v4.
+    rows = {
+        m.group(1): line
+        for line in SOURCES.splitlines()
+        for m in re.finditer(r"arxiv\.org/abs/(\d{4}\.\d{4,5})", line)
+    }
+    texts = {f"references/{n}": t for n, t in REFS.items() if n != "sources.md"}
+    texts["SKILL.md"] = SKILL
+    mismatched = [
+        f"{where}: {arxiv_id} v{version}"
+        for where, text in texts.items()
+        for arxiv_id, version in re.findall(r"arXiv (\d{4}\.\d{4,5}) v(\d+)", text)
+        if not re.search(rf"\bv{version}\b", rows.get(arxiv_id, ""))
+    ]
+    assert not mismatched, f"version differs from sources.md: {mismatched}"
+
+
 def test_evals_well_formed():
     d = json.loads((ROOT / "evals" / "evals.json").read_text())
     ids = [e["id"] for e in d["evals"]]
