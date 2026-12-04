@@ -1,3 +1,23 @@
+# Audit, 2026-12-04 (version 1.2)
+
+## Fact-check
+
+audit-skill run of 2026-12-04, scoped to the claims a reading list of 100 sources (Dec 2, 2026) bears on. Report: `audits/building-effective-agents/2026-12-04.md` in the My_Skills repo (gitignored, local only); run folder beside it, including `suggestions.jsonl` (27 suggestions). Coverage line, verbatim: "Checked 73 of 1474 items (5%): 60 confirmed, 1 wrong, 12 disputed. Independent review: stopped at the 3-round cap; 12 item(s) disputed."
+
+The wrong item, the out-of-date MCP status and five unsourced claims were fixed in 1.2 (`CHANGELOG.md`). Yang and Shi (reading list #65) was added.
+
+## Not verified
+
+- The 1,401 items outside the reading-list scope, including every script and test, `frameworks.md`, `tools.md`, `production.md` and `testing.md`.
+- Eval cases 21-23: installing `openai-agents` and `pydantic-ai-harness` into the audit workspace was refused, so they were checked against fetched docs and the GitHub API only.
+- Disputed items left unchanged: I-FX-0014, I-FX-0020, I-FX-0021, I-FX-0024, I-FX-0029, I-FX-0030 (eval-case expectations and dates; the disputes are about the audit's evidence or splitting, not a contradiction).
+- No independent review of the 1.2 changes themselves; evals not rerun.
+
+## Mechanical checks, 2026-12-04
+
+- Before: `check_skill.py` 0 errors, 0 warnings; tests 58 passed, 0 skipped (macOS arm64, Python 3.13.2, inspect-ai 0.3.291).
+- After (2026-12-04, macOS arm64, Python 3.13.2): `check_skill.py --strict` 0 errors, 0 warnings; tests 59 passed, 0 skipped; `package_skill.py` tests passed in the unpacked copy.
+
 # Audit, 2026-11-16 (version 1.1)
 
 ## Fact-check

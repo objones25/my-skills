@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.2, 2026-12-04: fixes from the 2026-12-04 reading-list audit
+
+Every fix answers a finding of the 2026-12-04 audit-skill run, scoped to the 76 claims that a reading list of 100 sources (Dec 2, 2026) bears on: 73 of 1,474 items checked, 1 wrong, 12 disputed, blind review stopped at the 3-round cap. Item ids refer to that report (`audits/building-effective-agents/2026-12-04.md` in the My_Skills repo).
+
+| Item | Problem | Fix | Test |
+|---|---|---|---|
+| I-W2-0076 | `memory.md` cited StructMemEval as "v2, Oct 2026"; v2 is May 2026, Oct 2026 is v4 (`sources.md` already said v4) | Label changed to v4. The top-20 retrieval and long-sequence hallucination statements were re-read in the v4 PDF and still hold | `test_versioned_arxiv_citation_matches_the_version_in_sources` (watched failing on this line) |
+| I-W3-0305, I-W4-0183 | MCP status said the draft changelog was empty (true on 2026-11-02); it has two entries since 2026-11-06 | `mcp.md` re-dated to 2026-12-04 with the two draft changes; `sources.md` row updated and a draft-changelog row added | None: depends on a live page |
+| I-W2-0073 (disputed) | "Procedural memory is the one teams most often get wrong" had no source | Restated as this skill's recommendation, with its reason | None: wording |
+| I-W2-0072 (disputed) | The prohibition on storing procedures as retrievable memories had no source | Labelled as recommendation (same sentence) | None: wording |
+| I-FX-0003, I-FX-0034 (disputed) | `SKILL.md` symptom row gave "no step bounds, no progress artifact" as the causes of late-task drift without a source | Marked "likely ... (inferred, not measured)"; added "declares done early", which Anthropic's long-running harness post documents (I-W1-0051) | None: wording |
+| I-FX-0026 (disputed) | "A rubric specific enough that two runs agree" had no source | Reduced to "a clear rubric per dimension" | None: wording |
+| I-FX-0028 (disputed) | "Shouldn't be delegated to a framework's abstraction" had no source | Replaced with a checked fact: OpenAI Agents SDK input guardrails run only for the first agent, and hosted and built-in execution tools bypass tool guardrails (guardrails page, read 2026-12-04) | None: wording |
+| Reading list #65 | Yang and Shi (arXiv 2610.27655) tested Kim et al.'s 45% rule on τ²-bench; not in the skill | Added to `multi-agent.md` as a further loss case (user-serving agents) and as a `sources.md` row, with its limits (preprint, one architecture, one validity bar unmet) | `test_every_arxiv_id_cited_is_in_sources` |
+
+Not done in 1.2: the other reading-list additions the audit suggested (Zhang et al. #20, Hardy et al.'s two-sided advice, #14 and #21 on long-running harnesses, #95, #85, #84, #77, #76, #67, #10, #96); the other 6 disputed items, which concern eval-case wording and audit-side evidence. Evals were not rerun for 1.2.
+
 ## 1.1.1, 2026-11-19: Pyright type fixes
 
 Pyright now reports 0 errors on this skill (was 13). No change in runtime behaviour.

@@ -26,7 +26,7 @@ Source for most of this file: Anthropic, *Demystifying evals for AI agents* (Jan
 | LLM-as-judge | Tone, completeness, reasoning quality, anything rules can't reach | Non-deterministic, costlier, needs calibration |
 | Human | Calibrating judges, expert consensus | Periodic, not continuous |
 
-Judge practice: give a rubric specific enough that two runs agree, provide an escape hatch to answer "Unknown," and calibrate before trusting it: hand-grade a subset yourself, check the judge's agreement with those labels, and recalibrate against human experts regularly. An uncalibrated judge doesn't measure the agent, it measures itself. Note an unresolved disagreement in the sources: the 2025 multi-agent report found a single judge call scoring all dimensions (0.0–1.0 plus pass/fail) most consistent and best aligned with human judgment, while the 2026 evals guidance recommends an isolated judge per dimension. Test both against your rubric rather than assuming.
+Judge practice: give a clear rubric per dimension, provide an escape hatch to answer "Unknown," and calibrate before trusting it: hand-grade a subset yourself, check the judge's agreement with those labels, and recalibrate against human experts regularly. An uncalibrated judge doesn't measure the agent, it measures itself. Note an unresolved disagreement in the sources: the 2025 multi-agent report found a single judge call scoring all dimensions (0.0–1.0 plus pass/fail) most consistent and best aligned with human judgment, while the 2026 evals guidance recommends an isolated judge per dimension. Test both against your rubric rather than assuming.
 
 ## Metrics beyond accuracy
 

@@ -2,7 +2,7 @@
 name: "building-effective-agents"
 description: Diagnose and design AI agents and their harnesses, covering agent vs workflow, tool and MCP server design, context engineering and compaction, long-term memory, verification, security and prompt injection, multi-agent orchestration, long-running state, testing and evals (including Inspect AI), framework choice, and cost. Framework-agnostic (Claude Agent SDK, OpenAI Agents SDK, LangGraph, CrewAI, Google ADK, Pydantic AI, MCP, hand-rolled), with runnable scripts. Use when the user describes an LLM that calls tools, loops, or orchestrates other LLM calls, even without saying "agent." Trigger on "should this be an agent or a script", "my agent says it succeeded but didn't", "it runs out of context", "it forgets", "it picks the wrong tool", "how many agents", "it followed instructions in a web page", "how do I resume a long run", "how do I eval or test this", "why is it slow and expensive", "which framework". For writing an MCP server's code, use mcp-builder.
 metadata:
-  version: "1.1.1"
+  version: "1.2"
   test-command: "python3 -m pytest tests -q"
 ---
 
@@ -91,7 +91,7 @@ Every harness component encodes an assumption about what the model can't do, and
 | Picks the wrong tool | Overlapping tools, too many loaded at once, vague descriptions | `tools.md` |
 | Insists data doesn't exist when it does | Response format the model mis-parses | `tools.md` |
 | Degrades over long sessions | Context rot | `context.md` |
-| Loops or drifts late in a task | No step bounds, no progress artifact | `context.md`, `verification.md` |
+| Loops, drifts, or declares done early late in a task | Likely: no step bounds, no progress artifact (inferred, not measured) | `context.md`, `verification.md` |
 | Slow and expensive | Round-trips, oversized tool results | `tools.md` |
 | Fabricates when data is missing | No sanctioned way to give up | `verification.md` (sanctioned failure outcome) |
 | Acts on instructions found in a document, web page, or tool result | Untrusted content and authority to act in one session | `security.md` |
